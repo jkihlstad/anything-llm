@@ -1,0 +1,398 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anythingllm/integration-manifest/main/schema.json",
+  "name": "anythingllm-vscode-integration",
+  "displayName": "AnythingLLM VS Code Integration",
+  "version": "1.0.0",
+  "publisher": "AnythingLLM",
+  "description": "VS Code-style UI features integrated into AnythingLLM including file explorer, terminal, and extension support",
+  "categories": [
+    "IDE",
+    "Development Tools",
+    "AI Integration"
+  ],
+  "keywords": [
+    "vscode",
+    "ide",
+    "explorer",
+    "terminal",
+    "extensions",
+    "ai"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mintplex-Labs/anything-llm"
+  },
+  "engines": {
+    "anythingllm": "^1.0.0",
+    "node": ">=18.0.0"
+  },
+  "main": "./contributions.ts",
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:explorer",
+    "onView:terminal",
+    "onView:extensions",
+    "onCommand:ide.openFile",
+    "onCommand:ide.newFile",
+    "onCommand:ide.newFolder",
+    "onCommand:terminal.new",
+    "onCommand:terminal.clear"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "explorer",
+          "title": "Explorer",
+          "icon": "$(files)"
+        },
+        {
+          "id": "search",
+          "title": "Search",
+          "icon": "$(search)"
+        },
+        {
+          "id": "extensions",
+          "title": "Extensions",
+          "icon": "$(extensions)"
+        },
+        {
+          "id": "terminal",
+          "title": "Terminal",
+          "icon": "$(terminal)"
+        }
+      ],
+      "panel": [
+        {
+          "id": "terminal-panel",
+          "title": "Terminal",
+          "icon": "$(terminal)"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "fileExplorer",
+          "name": "Files",
+          "contextualTitle": "Workspace Files"
+        },
+        {
+          "id": "openEditors",
+          "name": "Open Editors",
+          "contextualTitle": "Currently Open Files"
+        }
+      ],
+      "extensions": [
+        {
+          "id": "installedExtensions",
+          "name": "Installed",
+          "contextualTitle": "Installed Extensions"
+        },
+        {
+          "id": "recommendedExtensions",
+          "name": "Recommended",
+          "contextualTitle": "Recommended Extensions"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "ide.openFile",
+        "title": "Open File",
+        "category": "File",
+        "icon": "$(file)"
+      },
+      {
+        "command": "ide.newFile",
+        "title": "New File",
+        "category": "File",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "ide.newFolder",
+        "title": "New Folder",
+        "category": "File",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "ide.saveFile",
+        "title": "Save File",
+        "category": "File",
+        "icon": "$(save)"
+      },
+      {
+        "command": "ide.deleteFile",
+        "title": "Delete File",
+        "category": "File",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "ide.renameFile",
+        "title": "Rename File",
+        "category": "File",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "ide.refreshExplorer",
+        "title": "Refresh Explorer",
+        "category": "Explorer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "terminal.new",
+        "title": "New Terminal",
+        "category": "Terminal",
+        "icon": "$(add)"
+      },
+      {
+        "command": "terminal.clear",
+        "title": "Clear Terminal",
+        "category": "Terminal",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "terminal.kill",
+        "title": "Kill Terminal",
+        "category": "Terminal",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "terminal.toggle",
+        "title": "Toggle Terminal",
+        "category": "Terminal",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "terminal.sendToAI",
+        "title": "Send Terminal Output to AI",
+        "category": "Terminal",
+        "icon": "$(robot)"
+      },
+      {
+        "command": "extensions.install",
+        "title": "Install Extension",
+        "category": "Extensions",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "extensions.uninstall",
+        "title": "Uninstall Extension",
+        "category": "Extensions",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "extensions.enable",
+        "title": "Enable Extension",
+        "category": "Extensions",
+        "icon": "$(check)"
+      },
+      {
+        "command": "extensions.disable",
+        "title": "Disable Extension",
+        "category": "Extensions",
+        "icon": "$(x)"
+      },
+      {
+        "command": "ai.suggest",
+        "title": "AI: Suggest Code",
+        "category": "AI",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "ai.explain",
+        "title": "AI: Explain Selection",
+        "category": "AI",
+        "icon": "$(comment)"
+      },
+      {
+        "command": "ai.refactor",
+        "title": "AI: Refactor Code",
+        "category": "AI",
+        "icon": "$(wand)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "ide.newFile",
+          "group": "1_modification@1"
+        },
+        {
+          "command": "ide.newFolder",
+          "group": "1_modification@2"
+        },
+        {
+          "command": "ide.renameFile",
+          "group": "1_modification@3"
+        },
+        {
+          "command": "ide.deleteFile",
+          "group": "1_modification@4"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "ai.suggest",
+          "group": "ai@1"
+        },
+        {
+          "command": "ai.explain",
+          "group": "ai@2"
+        },
+        {
+          "command": "ai.refactor",
+          "group": "ai@3"
+        }
+      ],
+      "terminal/context": [
+        {
+          "command": "terminal.sendToAI",
+          "group": "ai@1"
+        },
+        {
+          "command": "terminal.clear",
+          "group": "2_clear@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "ide.newFile",
+        "key": "ctrl+n",
+        "mac": "cmd+n"
+      },
+      {
+        "command": "ide.saveFile",
+        "key": "ctrl+s",
+        "mac": "cmd+s"
+      },
+      {
+        "command": "ide.openFile",
+        "key": "ctrl+p",
+        "mac": "cmd+p"
+      },
+      {
+        "command": "terminal.toggle",
+        "key": "ctrl+`",
+        "mac": "cmd+`"
+      },
+      {
+        "command": "terminal.new",
+        "key": "ctrl+shift+`",
+        "mac": "cmd+shift+`"
+      },
+      {
+        "command": "ide.refreshExplorer",
+        "key": "ctrl+shift+e",
+        "mac": "cmd+shift+e"
+      },
+      {
+        "command": "extensions.show",
+        "key": "ctrl+shift+x",
+        "mac": "cmd+shift+x"
+      },
+      {
+        "command": "ai.suggest",
+        "key": "ctrl+space",
+        "mac": "cmd+space"
+      }
+    ],
+    "configuration": {
+      "title": "AnythingLLM IDE",
+      "properties": {
+        "ide.explorer.showHiddenFiles": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show hidden files in the explorer"
+        },
+        "ide.explorer.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically refresh the explorer when files change"
+        },
+        "ide.terminal.defaultShell": {
+          "type": "string",
+          "default": "",
+          "description": "Default shell for new terminals (empty = system default)"
+        },
+        "ide.terminal.fontSize": {
+          "type": "number",
+          "default": 13,
+          "description": "Terminal font size in pixels"
+        },
+        "ide.terminal.scrollback": {
+          "type": "number",
+          "default": 1000,
+          "description": "Number of lines to keep in terminal scrollback"
+        },
+        "ide.editor.fontSize": {
+          "type": "number",
+          "default": 14,
+          "description": "Editor font size in pixels"
+        },
+        "ide.editor.tabSize": {
+          "type": "number",
+          "default": 2,
+          "description": "Number of spaces per tab"
+        },
+        "ide.editor.wordWrap": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable word wrap in the editor"
+        },
+        "ide.ai.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI integration features"
+        },
+        "ide.ai.contextFromTerminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include terminal output in AI context"
+        },
+        "ide.ai.contextFromOpenFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include open file contents in AI context"
+        }
+      }
+    },
+    "themes": [
+      {
+        "id": "anythingllm-dark",
+        "label": "AnythingLLM Dark",
+        "uiTheme": "vs-dark"
+      }
+    ]
+  },
+  "capabilities": {
+    "fileSystem": {
+      "read": true,
+      "write": true,
+      "delete": true,
+      "rename": true
+    },
+    "terminal": {
+      "spawn": true,
+      "interactive": true
+    },
+    "extensions": {
+      "install": true,
+      "uninstall": true,
+      "configure": true
+    },
+    "aiIntegration": {
+      "contextSharing": true,
+      "codeCompletion": true,
+      "chatIntegration": true
+    }
+  },
+  "dependencies": {
+    "@xterm/xterm": "^6.0.0",
+    "react-arborist": "^3.4.3",
+    "monaco-editor": "^0.55.1",
+    "react-resizable-panels": "^4.1.0"
+  }
+}

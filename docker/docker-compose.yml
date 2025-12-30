@@ -1,12 +1,12 @@
-name: anythingllm
+name: llmcoder
 
 networks:
-  anything-llm:
+  llmcoder:
     driver: bridge
 
 services:
-  anything-llm:
-    container_name: anythingllm
+  llmcoder:
+    container_name: llmcoder
     build:
       context: ../.
       dockerfile: ./docker/Dockerfile
@@ -20,12 +20,19 @@ services:
       - "../server/storage:/app/server/storage"
       - "../collector/hotdir/:/app/collector/hotdir"
       - "../collector/outputs/:/app/collector/outputs"
+      - "../backend:/app/backend"
     user: "${UID:-1000}:${GID:-1000}"
     ports:
       - "3001:3001"
+      - "3002:3002"
     env_file:
       - .env
     networks:
-      - anything-llm
+      - llmcoder
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    environment:
+      - ENABLE_IDE_FEATURES=true
+      - TERMINAL_ENABLED=true
+      - EXPLORER_ENABLED=true
+      - EXTENSIONS_ENABLED=true

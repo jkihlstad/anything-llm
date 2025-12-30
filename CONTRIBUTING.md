@@ -100,6 +100,122 @@ When a new version is released, the following steps are taken a new image is bui
 
 Changes to the desktop app are downstream of the core AnythingLLM project. Releases of the desktop app are published at the same time as the core AnythingLLM project. Code from the core AnythingLLM project is copied into the desktop app into an Electron wrapper. The Electron wrapper that wraps around the core AnythingLLM project is **not** part of the core AnythingLLM project, but is maintained by the AnythingLLM team.
 
+## VS Code Integration Development
+
+This section covers the VS Code integration features being developed for AnythingLLM, including the file explorer, terminal, and extensions panel.
+
+### Overview
+
+The VS Code integration adds IDE-like features to AnythingLLM:
+- **File Explorer**: VS Code-style file tree navigation based on [Tree View API](https://code.visualstudio.com/api/extension-guides/tree-view)
+- **Integrated Terminal**: Real terminal using [xterm.js](https://xtermjs.org/docs/)
+- **Extensions Panel**: Plugin system modeled after [VS Code Extension API](https://code.visualstudio.com/api)
+
+### Running Tests
+
+The VS Code integration components have dedicated test suites:
+
+```bash
+# Run all integration tests
+cd frontend
+npm run test:all
+
+# Run specific component tests
+npm run test:explorer    # File explorer tests
+npm run test:terminal    # Terminal tests
+npm run test:extensions  # Extensions panel tests
+
+# Run with watch mode
+npm run test:watch
+
+# Run with coverage
+npm run test:coverage
+```
+
+### Adding New Features
+
+When adding new VS Code integration features:
+
+1. **Research First**: Consult official VS Code documentation before implementation
+   - [VS Code API Reference](https://code.visualstudio.com/api/references/vscode-api)
+   - [Extension Guides](https://code.visualstudio.com/api/extension-guides/overview)
+   - [Webview API](https://code.visualstudio.com/api/extension-guides/webview)
+
+2. **Write Tests First (TDD)**: Create tests before implementing features
+   - Place explorer tests in `frontend/tests/integration/explorer/`
+   - Place terminal tests in `frontend/tests/integration/terminal/`
+   - Place extensions tests in `frontend/tests/integration/extensions/`
+
+3. **Document API Sources**: Include URLs to official documentation in your code comments
+
+4. **Follow Project Structure**:
+   ```
+   /frontend
+     /components
+       /Explorer           # File explorer component
+       /Terminal           # Terminal component
+       /ExtensionsPanel    # Extensions manager UI
+     /layout
+       MainLayout.tsx      # Updated layout with explorer + terminal
+   /backend
+     /apis
+       fileSystem.ts       # Abstract file system API
+       terminal.ts         # Terminal/REPL API
+     /vscodeIntegration
+       manifest.json       # Integration scaffold
+       contributions.ts    # UI features & commands
+   /tests
+     /integration
+       explorer.spec.ts
+       terminal.spec.ts
+       extensions.spec.ts
+   ```
+
+### CI Requirements
+
+All VS Code integration PRs must pass the following CI checks:
+
+1. **Build**: Frontend and server must build successfully
+2. **Tests**: All integration tests must pass
+3. **Lint**: Code must pass linting checks
+
+The CI workflow runs automatically on:
+- Pushes to the `vscode-integration` branch
+- Pull requests targeting `master` or `vscode-integration`
+
+### Code Review Checklist
+
+Before requesting a review on a VS Code integration PR:
+
+- [ ] All tests pass locally (`npm run test:all`)
+- [ ] Linting passes (`npm run lint:check`)
+- [ ] Build succeeds (`npm run build`)
+- [ ] Official VS Code API documentation URLs are cited
+- [ ] New features have corresponding tests
+- [ ] PR description includes demo steps
+- [ ] Screenshots are provided for UI changes
+- [ ] No hallucinated API calls (all must be verified against docs)
+
+### Failure Reporting
+
+If an integration step cannot be verified against official documentation, report it using this format:
+
+```
+FAILURE:
+- Integration name: <e.g., VS Code Explorer integration>
+- What couldn't be confirmed: <e.g., tree API usage>
+- Official docs searched: <URL1>, <URL2>
+- Required to proceed: <describe what's missing>
+```
+
+### Resources
+
+- [VS Code Tree View API](https://code.visualstudio.com/api/extension-guides/tree-view)
+- [VS Code Terminal API](https://code.visualstudio.com/api/references/vscode-api#Terminal)
+- [xterm.js Documentation](https://xtermjs.org/docs/)
+- [VS Code Extension API](https://code.visualstudio.com/api)
+- [VS Code Webview API](https://code.visualstudio.com/api/extension-guides/webview)
+
 ## License
 
 By contributing to AnythingLLM (this repository), you agree to license your contributions under the MIT license.

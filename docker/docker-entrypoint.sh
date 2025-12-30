@@ -10,11 +10,17 @@ if [ -z "$STORAGE_DIR" ]; then
     echo "It can also result in weird errors in various parts of the application."
     echo ""
     echo "Please run the container with the official docker command at"
-    echo "https://docs.anythingllm.com/installation-docker/quickstart"
+    echo "https://github.com/jkihlstad/LLMCoder"
     echo ""
     echo "⚠️  ⚠️  ⚠️  WARNING: STORAGE_DIR environment variable is not set! ⚠️  ⚠️  ⚠️"
     echo "================================================================"
 fi
+
+echo "Starting LLMCoder..."
+echo "IDE Features: ${ENABLE_IDE_FEATURES:-false}"
+echo "Terminal: ${TERMINAL_ENABLED:-false}"
+echo "Explorer: ${EXPLORER_ENABLED:-false}"
+echo "Extensions: ${EXTENSIONS_ENABLED:-false}"
 
 {
   cd /app/server/ &&
