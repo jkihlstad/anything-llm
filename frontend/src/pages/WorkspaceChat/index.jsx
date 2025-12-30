@@ -7,6 +7,7 @@ import PasswordModal, { usePasswordModal } from "@/components/Modals/Password";
 import { isMobile } from "react-device-detect";
 import { FullScreenLoader } from "@/components/Preloader";
 import { LAST_VISITED_WORKSPACE } from "@/utils/constants";
+import { IDELayout } from "@/components/IDE";
 
 export default function WorkspaceChat() {
   const { loading, requiresAuth, mode } = usePasswordModal();
@@ -23,6 +24,7 @@ function ShowWorkspaceChat() {
   const { slug } = useParams();
   const [workspace, setWorkspace] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [useIDEMode, setUseIDEMode] = useState(true); // Toggle for IDE mode
 
   useEffect(() => {
     async function getWorkspace() {
@@ -49,6 +51,16 @@ function ShowWorkspaceChat() {
     getWorkspace();
   }, []);
 
+  // IDE Mode Layout
+  if (useIDEMode && !isMobile) {
+    return (
+      <IDELayout>
+        <WorkspaceChatContainer loading={loading} workspace={workspace} />
+      </IDELayout>
+    );
+  }
+
+  // Classic Layout (mobile or when IDE mode is disabled)
   return (
     <>
       <div className="w-screen h-screen overflow-hidden bg-theme-bg-container flex">
